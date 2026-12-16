@@ -100,7 +100,7 @@ public final class ChestUpgradePage extends InteractiveCustomUIPage<ChestUpgrade
         BetterChestTierComponent currentComp = resolveTierComponent();
         Optional<ChestTier> nextOpt = currentComp.getNextTier();
         if (nextOpt.isEmpty()) {
-            playerRef.sendMessage(Message.raw("[Upgradable Chest] Este cofre ya está en el nivel máximo (Adamantite Tier)."));
+            playerRef.sendMessage(Message.translation("server.upgradablechest.msg.maxTier"));
             return;
         }
 
@@ -112,11 +112,10 @@ public final class ChestUpgradePage extends InteractiveCustomUIPage<ChestUpgrade
                 1
         );
         if (!consumed) {
-            playerRef.sendMessage(Message.raw(
-                    "[Upgradable Chest] Te faltan materiales: necesitas "
-                            + nextTier.getIngotCostPerStep() + " lingotes de " + nextTier.getDisplayNameEs()
-                            + " y " + nextTier.getWoodCostPerStep() + " de madera."
-            ));
+            playerRef.sendMessage(Message.translation("server.upgradablechest.msg.missingMaterials")
+                    .param("ingots", nextTier.getIngotCostPerStep())
+                    .param("tier", nextTier.getTranslatedName())
+                    .param("wood", nextTier.getWoodCostPerStep()));
             return;
         }
 
@@ -152,7 +151,7 @@ public final class ChestUpgradePage extends InteractiveCustomUIPage<ChestUpgrade
             }
         }
 
-        playerRef.sendMessage(Message.raw(result.feedbackMessage()));
+        playerRef.sendMessage(result.feedbackMessage());
 
         UICommandBuilder update = new UICommandBuilder();
         refreshUi(ref, update, store);

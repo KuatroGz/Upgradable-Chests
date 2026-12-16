@@ -3,6 +3,7 @@ package com.kuatrogs.betterchests;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.event.EventPriority;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
@@ -105,7 +106,7 @@ public final class ChestBlockHelper {
             ChestTier targetTier,
             int installedForTarget,
             int requiredForTarget,
-            String feedbackMessage
+            Message feedbackMessage
     ) {
     }
 
@@ -492,7 +493,7 @@ public final class ChestBlockHelper {
             return new UpgradeResult(
                     false, false, currentTier, currentTier, targetTier,
                     currentComp.getInstalledKits(targetTier), currentComp.requiredKitsPerTier(),
-                    "[Upgradable Chest] Este cofre ya está en el nivel máximo (Adamantita)."
+                    Message.translation("server.upgradablechest.msg.maxTier")
             );
         }
 
@@ -501,10 +502,9 @@ public final class ChestBlockHelper {
             return new UpgradeResult(
                     false, false, currentTier, currentTier, requiredNext,
                     currentComp.getInstalledKits(requiredNext), currentComp.requiredKitsPerTier(),
-                    "[Upgradable Chest] No puedes saltar niveles. Este cofre es de "
-                            + currentTier.getDisplayNameEs()
-                            + " y necesita un Kit de "
-                            + requiredNext.getDisplayNameEs() + "."
+                    Message.translation("server.upgradablechest.msg.cannotSkip")
+                            .param("current", currentTier.getTranslatedName())
+                            .param("next", requiredNext.getTranslatedName())
             );
         }
 
@@ -534,17 +534,33 @@ public final class ChestBlockHelper {
             compactStacksInPlace(liveContainer, newEffectiveTier.getStackMultiplier());
         }
 
-        String feedback;
+        Message feedback;
         if (tierCompleted) {
-            String bonusText = newEffectiveTier.getStackMultiplier() > 1
-                    ? " (Stack x" + newEffectiveTier.getStackMultiplier() + ")"
-                    : " (" + updatedComp.getRows() + " filas)";
-            feedback = "[Upgradable Chest] ¡Cofre mejorado a " + newEffectiveTier.getDisplayNameEs() + bonusText + "!";
+            if (newEffectiveTier.getStackMultiplier() > 1) {
+                feedback = Message.translation("server.upgradablechest.msg.upgradedStack")
+                        .param("tier", newEffectiveTier.getTranslatedName())
+                        .param("mult", newEffectiveTier.getStackMultiplier());
+            } else {
+                feedback = Message.translation("server.upgradablechest.msg.upgradedRows")
+                        .param("tier", newEffectiveTier.getTranslatedName())
+                        .param("rows", updatedComp.getRows());
+            }
         } else {
-            String rowGain = targetCap > oldCap ? " -> ahora tiene " + updatedComp.getRows() + " filas" : "";
-            feedback = "[Upgradable Chest] Kit de " + targetTier.getDisplayNameEs()
-                    + " instalado (" + installed + "/" + required + ")" + rowGain
-                    + ". Falta " + (required - installed) + " más para completar el nivel.";
+            int missing = required - installed;
+            if (targetCap > oldCap) {
+                feedback = Message.translation("server.upgradablechest.msg.stepInstalledRows")
+                        .param("tier", targetTier.getTranslatedName())
+                        .param("installed", installed)
+                        .param("required", required)
+                        .param("rows", updatedComp.getRows())
+                        .param("missing", missing);
+            } else {
+                feedback = Message.translation("server.upgradablechest.msg.stepInstalled")
+                        .param("tier", targetTier.getTranslatedName())
+                        .param("installed", installed)
+                        .param("required", required)
+                        .param("missing", missing);
+            }
         }
 
         return new UpgradeResult(

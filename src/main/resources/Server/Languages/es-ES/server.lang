@@ -209,3 +209,19 @@ items.UpgradableChest_Upgrade_Kit_Cobalt.name=Upgrade Kit Cobalt
 items.UpgradableChest_Upgrade_Kit_Cobalt.description=Haz clic derecho en un cofre de Thorium para mejorarlo a Cobalto. Desbloquea stacks x3 dentro del cofre.
 items.UpgradableChest_Upgrade_Kit_Adamantite.name=Upgrade Kit Adamantite
 items.UpgradableChest_Upgrade_Kit_Adamantite.description=Haz clic derecho en un cofre de Cobalt para mejorarlo a Adamantita. Desbloquea stacks x4 dentro del cofre.
+
+upgradablechest.tier.wood=Madera
+upgradablechest.tier.copper=Cobre
+upgradablechest.tier.iron=Hierro
+upgradablechest.tier.thorium=Torio
+upgradablechest.tier.cobalt=Cobalto
+upgradablechest.tier.adamantite=Adamantita
+
+upgradablechest.msg.maxTier=[Upgradable Chest] Este cofre ya está en el nivel máximo (Adamantita).
+upgradablechest.msg.cannotSkip=[Upgradable Chest] No puedes saltar niveles. Este cofre es de {current} y necesita {next}.
+upgradablechest.msg.upgradedRows=[Upgradable Chest] ¡Cofre mejorado a {tier} ({rows} filas)!
+upgradablechest.msg.upgradedStack=[Upgradable Chest] ¡Cofre mejorado a {tier} (Stack x{mult})!
+upgradablechest.msg.stepInstalledRows=[Upgradable Chest] Mejora de {tier} instalada ({installed}/{required}) -> ahora tiene {rows} filas. Falta {missing} más para completar el nivel.
+upgradablechest.msg.stepInstalled=[Upgradable Chest] Mejora de {tier} instalada ({installed}/{required}). Falta {missing} más para completar el nivel.
+upgradablechest.msg.missingMaterials=[Upgradable Chest] Te faltan materiales: necesitas {ingots} lingotes de {tier} y {wood} de madera.
+upgradablechest.msg.notUpgradable=[Upgradable Chest] Este bloque no es un cofre unificable mejorable.

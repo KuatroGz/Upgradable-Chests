@@ -5,7 +5,7 @@
 **Progressive mineral chest upgrades for Hytale 0.8 — 20 vanilla chest families, 200 custom upgraded chests, 5 custom 3D Upgrade Kits, and up to x4 stack storage.**
 
 ![Hytale](https://img.shields.io/badge/Hytale-0.8.x-2b6cb0?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.0-4be38a?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.1-4be38a?style=for-the-badge)
 ![Chests](https://img.shields.io/badge/Upgraded%20Chests-200-e59866?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT%20%2F%20ARR-805ad5?style=for-the-badge)
 
@@ -105,7 +105,7 @@ Every unifiable vanilla chest family has its own custom Small & Large textures a
 ## Installation & Building
 
 ### Players
-1. Download `UpgradableChest-1.0.0.jar`.
+1. Download `UpgradableChest-1.0.1.jar`.
 2. Place it into your Hytale `UserData/Mods/` directory.
 3. Launch Hytale and enjoy!
 

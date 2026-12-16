@@ -1,9 +1,11 @@
 package com.kuatrogs.betterchests;
 
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.connectedblocks.ConnectedBlockRuleSet;
 import com.hypixel.hytale.server.core.universe.world.connectedblocks.CustomTemplateConnectedBlockRuleSet;
 
+import java.util.Locale;
 import java.util.Optional;
 
 public enum ChestTier {
@@ -109,6 +111,10 @@ public enum ChestTier {
 
     public String getDisplayNameEn() {
         return displayNameEn;
+    }
+
+    public Message getTranslatedName() {
+        return Message.translation("server.upgradablechest.tier." + name().toLowerCase(Locale.ROOT));
     }
 
     public String getTierLabel() {

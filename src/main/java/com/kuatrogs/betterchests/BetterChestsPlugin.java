@@ -14,7 +14,7 @@ public final class BetterChestsPlugin extends JavaPlugin {
 
     @Override
     protected void setup() {
-        getLogger().atInfo().log("Cargando %s v%s por KuatroGs", getName(), getManifest().getVersion());
+        getLogger().atInfo().log("Loading %s v%s by KuatroGs", getName(), getManifest().getVersion());
 
         // Persistent ECS component attached directly to any upgraded unifiable chest
         ComponentType<ChunkStore, BetterChestTierComponent> tierComponentType =
@@ -48,11 +48,11 @@ public final class BetterChestsPlugin extends JavaPlugin {
         getEntityStoreRegistry().registerSystem(new ChestBreakSafetySystem());
         getCommandRegistry().registerCommand(new BetterChestsCommand());
 
-        getLogger().atInfo().log("Upgradable Chest listo: 20 familias de cofres + 5 Upgrade Kits");
+        getLogger().atInfo().log("Upgradable Chest ready: 20 chest families (200 blocks) + 5 Upgrade Kits");
     }
 
     @Override
     protected void shutdown() {
-        getLogger().atInfo().log("Deteniendo %s", getName());
+        getLogger().atInfo().log("Stopping %s", getName());
     }
 }

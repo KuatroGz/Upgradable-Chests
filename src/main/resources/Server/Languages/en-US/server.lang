@@ -209,3 +209,19 @@ items.UpgradableChest_Upgrade_Kit_Cobalt.name=Upgrade Kit Cobalt
 items.UpgradableChest_Upgrade_Kit_Cobalt.description=Right-click a Thorium Chest to upgrade to Cobalt. Unlocks x3 stack size inside the chest.
 items.UpgradableChest_Upgrade_Kit_Adamantite.name=Upgrade Kit Adamantite
 items.UpgradableChest_Upgrade_Kit_Adamantite.description=Right-click a Cobalt Chest to upgrade to Adamantite. Unlocks x4 stack size inside the chest.
+
+upgradablechest.tier.wood=Wood
+upgradablechest.tier.copper=Copper
+upgradablechest.tier.iron=Iron
+upgradablechest.tier.thorium=Thorium
+upgradablechest.tier.cobalt=Cobalt
+upgradablechest.tier.adamantite=Adamantite
+
+upgradablechest.msg.maxTier=[Upgradable Chest] This chest is already at maximum tier (Adamantite).
+upgradablechest.msg.cannotSkip=[Upgradable Chest] Cannot skip tiers. This chest is {current} and requires {next}.
+upgradablechest.msg.upgradedRows=[Upgradable Chest] Chest upgraded to {tier} ({rows} rows)!
+upgradablechest.msg.upgradedStack=[Upgradable Chest] Chest upgraded to {tier} (Stack x{mult})!
+upgradablechest.msg.stepInstalledRows=[Upgradable Chest] {tier} upgrade installed ({installed}/{required}) -> now {rows} rows. {missing} more needed to complete tier.
+upgradablechest.msg.stepInstalled=[Upgradable Chest] {tier} upgrade installed ({installed}/{required}). {missing} more needed to complete tier.
+upgradablechest.msg.missingMaterials=[Upgradable Chest] Missing materials: requires {ingots} {tier} Ingots and {wood} Any Wood.
+upgradablechest.msg.notUpgradable=[Upgradable Chest] This block is not a unifiable upgradable chest.

@@ -68,7 +68,7 @@ public final class ChestUpgradeInteraction extends SimpleBlockInteraction {
 
         Optional<ChestTier.ChestMatch> matchOpt = ChestTier.fromBlockType(resolved.blockType());
         if (matchOpt.isEmpty()) {
-            playerRef.sendMessage(Message.raw("[Upgradable Chest] Este bloque no es un cofre unificable mejorable."));
+            playerRef.sendMessage(Message.translation("server.upgradablechest.msg.notUpgradable"));
             return;
         }
 
@@ -103,7 +103,7 @@ public final class ChestUpgradeInteraction extends SimpleBlockInteraction {
             }
         }
 
-        playerRef.sendMessage(Message.raw(result.feedbackMessage()));
+        playerRef.sendMessage(result.feedbackMessage());
     }
 
     @Override
