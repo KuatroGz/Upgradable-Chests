@@ -1,0 +1,62 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.UpgradableChest_Upgrade_Kit_Thorium.name",
+    "Description": "server.items.UpgradableChest_Upgrade_Kit_Thorium.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Icon": "Icons/ItemsGenerated/UpgradableChest_Upgrade_Kit_Thorium.png",
+  "Model": "Items/UpgradableChest/Chest_Upgrade_Kit.blockymodel",
+  "Texture": "Items/UpgradableChest/Chest_Upgrade_Kit_Thorium_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "Quality": "Rare",
+  "MaxStack": 25,
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      341,
+      141,
+      8
+    ],
+    "Translation": [
+      1,
+      -13.5
+    ]
+  },
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Thorium",
+        "Quantity": 20
+      },
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 10
+      }
+    ],
+    "OutputQuantity": 1,
+    "BenchRequirement": [
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "UpgradeKit"
+    ],
+    "Family": [
+      "UpgradableChest",
+      "Thorium"
+    ]
+  },
+  "Interactions": {
+    "Secondary": "UpgradableChest_ApplyUpgrade"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.UpgradableChest_Upgrade_Kit_Iron.name",
+    "Description": "server.items.UpgradableChest_Upgrade_Kit_Iron.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Icon": "Icons/ItemsGenerated/UpgradableChest_Upgrade_Kit_Iron.png",
+  "Model": "Items/UpgradableChest/Chest_Upgrade_Kit.blockymodel",
+  "Texture": "Items/UpgradableChest/Chest_Upgrade_Kit_Iron_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "Quality": "Uncommon",
+  "MaxStack": 25,
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      341,
+      141,
+      8
+    ],
+    "Translation": [
+      1,
+      -13.5
+    ]
+  },
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 20
+      },
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 10
+      }
+    ],
+    "OutputQuantity": 1,
+    "BenchRequirement": [
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "UpgradeKit"
+    ],
+    "Family": [
+      "UpgradableChest",
+      "Iron"
+    ]
+  },
+  "Interactions": {
+    "Secondary": "UpgradableChest_ApplyUpgrade"
+  }
+}

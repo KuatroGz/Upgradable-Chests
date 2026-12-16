@@ -1,0 +1,210 @@
+$C = "../../Common.ui";
+
+Group {
+  LayoutMode: Full;
+
+  SceneBlur {}
+
+  Group {
+    Background: #000000(0.55);
+  }
+
+  Group {
+    LayoutMode: CenterMiddle;
+
+    $C.@DecoratedContainer #Panel {
+      Anchor: (Width: 365, Height: 540);
+
+      #Title {
+        $C.@Title #ChestNameTitle {
+          @Text = "LARGE CHEST";
+        }
+      }
+
+      #Content {
+        LayoutMode: Top;
+        Padding: (Left: 16, Right: 16, Top: 14, Bottom: 16);
+
+        Label #TierLabel {
+          Text: "WOOD TIER";
+          Anchor: (Height: 26);
+          Style: (
+            FontSize: 17,
+            RenderBold: true,
+            RenderUppercase: true,
+            TextColor: #ccd3dd,
+            HorizontalAlignment: Center,
+            VerticalAlignment: Center
+          );
+        }
+
+        // Chest icon preview
+        Group {
+          LayoutMode: Center;
+          Anchor: (Top: 12, Bottom: 8, Height: 112);
+
+          ItemGrid #ChestIconPreview {
+            Anchor: (Width: 104, Height: 104);
+            SlotsPerRow: 1;
+            AreItemsDraggable: false;
+            RenderItemQualityBackground: false;
+            InfoDisplay: None;
+            Style: (
+              SlotSize: 104,
+              SlotIconSize: 92,
+              SlotSpacing: 0
+            );
+          }
+        }
+
+        Label #TierStats {
+          Text: "4 ROWS";
+          Anchor: (Height: 20, Bottom: 12);
+          Style: (
+            FontSize: 13,
+            TextColor: #96a9be,
+            HorizontalAlignment: Center,
+            VerticalAlignment: Center
+          );
+        }
+
+        // Workbench-style Requirements Box
+        Group #TierUpgrade {
+          LayoutMode: Top;
+          FlexWeight: 1;
+          Background: (TexturePath: "../../Common/ContainerPanelPatch.png", Border: 4);
+          Padding: (Left: 12, Right: 12, Top: 10, Bottom: 14);
+
+          Label #RequirementsTitle {
+            Text: "COPPER TIER REQUIREMENTS";
+            Anchor: (Height: 28);
+            Style: (
+              FontSize: 14,
+              RenderBold: true,
+              RenderUppercase: true,
+              TextColor: #ccd3dd,
+              HorizontalAlignment: Center,
+              VerticalAlignment: Center
+            );
+          }
+
+          Group {
+            Background: #1b2533;
+            Anchor: (Height: 2, Top: 4, Bottom: 16);
+          }
+
+          // Two ingredient boxes: 10 Ingots + 5 Any Wood
+          Group {
+            LayoutMode: Center;
+            Anchor: (Height: 98);
+
+            Group {
+              LayoutMode: Left;
+
+              Group {
+                LayoutMode: Top;
+                Anchor: (Width: 84, Right: 14);
+
+                Group {
+                  LayoutMode: Center;
+                  Background: (TexturePath: "../../Common/ContainerPanelPatch.png", Border: 4);
+                  Padding: (Full: 4);
+
+                  ItemGrid #IngotSlot {
+                    Anchor: (Width: 64, Height: 64);
+                    SlotsPerRow: 1;
+                    AreItemsDraggable: false;
+                    RenderItemQualityBackground: true;
+                    InfoDisplay: None;
+                    Style: (
+                      SlotSize: 64,
+                      SlotIconSize: 52,
+                      SlotSpacing: 0,
+                      SlotBackground: "Icons/SlotBg.png"
+                    );
+                  }
+                }
+
+                Label #IngotCount {
+                  Text: "0/10";
+                  Anchor: (Top: 6, Height: 20);
+                  Style: (
+                    FontSize: 14,
+                    RenderBold: true,
+                    TextColor: #4be38a,
+                    HorizontalAlignment: Center
+                  );
+                }
+              }
+
+              Group {
+                LayoutMode: Top;
+                Anchor: (Width: 84);
+
+                Group {
+                  LayoutMode: Center;
+                  Background: (TexturePath: "../../Common/ContainerPanelPatch.png", Border: 4);
+                  Padding: (Full: 4);
+
+                  // Vanilla "Any Tree Log" resource icon (no ItemGrid -> never leaves stuck tooltip)
+                  Group #WoodSlot {
+                    Anchor: (Width: 64, Height: 64);
+                    LayoutMode: CenterMiddle;
+                    Background: (TexturePath: "Icons/SlotBg.png");
+
+                    Group {
+                      Anchor: (Width: 52, Height: 52);
+                      Background: (TexturePath: "Icons/Any_Trunk.png");
+                    }
+                  }
+                }
+
+                Label #WoodCount {
+                  Text: "0/5";
+                  Anchor: (Top: 6, Height: 20);
+                  Style: (
+                    FontSize: 14,
+                    RenderBold: true,
+                    TextColor: #4be38a,
+                    HorizontalAlignment: Center
+                  );
+                }
+              }
+            }
+          }
+
+          Label #StepHint {
+            Text: "";
+            Anchor: (Top: 6, Height: 18);
+            Style: (
+              FontSize: 12,
+              TextColor: #96a9be,
+              HorizontalAlignment: Center
+            );
+          }
+
+          Group {
+            Background: #1b2533;
+            Anchor: (Height: 1, Top: 10, Bottom: 10);
+          }
+
+          Group {
+            Background: #223042;
+            Anchor: (Height: 8, Horizontal: 10, Bottom: 14);
+          }
+
+          Group {
+            LayoutMode: Center;
+
+            $C.@TextButton #BtnUpgrade {
+              Text: "UPGRADE";
+              Anchor: (Width: 244, Height: 44);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  $C.@BackButton {}
+}

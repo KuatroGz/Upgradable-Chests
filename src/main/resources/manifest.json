@@ -1,0 +1,17 @@
+{
+  "Group": "${modGroup}",
+  "Name": "${modName}",
+  "Version": "${modVersion}",
+  "Description": "${modDescription}",
+  "Authors": [
+    {
+      "Name": "${modAuthor}"
+    }
+  ],
+  "Main": "${modMainClass}",
+  "ServerVersion": "${hytaleServerVersion}",
+  "Dependencies": {},
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true
+}

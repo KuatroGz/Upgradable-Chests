@@ -1,0 +1,120 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.UpgradableChest_Temple_Scarak_Cobalt_Chest_Small.name"
+  },
+  "PlayerAnimationsId": "Block",
+  "Categories": [
+    "Furniture.Containers"
+  ],
+  "Set": "UpgradableChest_Temple_Scarak_Cobalt",
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.55,
+    "Translation": [
+      0,
+      -15
+    ]
+  },
+  "BlockType": {
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Bone",
+    "PhysicalMaterialId": "Wood",
+    "CustomModel": "Blocks/Decorative_Sets/Scarak_Temple/Chest_Small.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/UpgradableChest/Temple_Scarak/Small_Cobalt.png",
+        "Weight": 1
+      }
+    ],
+    "DrawType": "Model",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "DropList": {
+          "Container": {
+            "Type": "Single",
+            "Item": {
+              "ItemId": "UpgradableChest_Temple_Scarak_Cobalt_Chest_Small",
+              "QuantityMin": 1,
+              "QuantityMax": 1
+            }
+          }
+        }
+      }
+    },
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "ParticleColor": "#3f88e6",
+    "ConnectedBlockRuleSet": {
+      "Type": "CustomTemplate",
+      "TemplateShapeAssetId": "ChestConnectedBlockTemplate",
+      "TemplateShapeBlockPatterns": {
+        "Default": "UpgradableChest_Temple_Scarak_Cobalt_Chest_Small",
+        "Double": "UpgradableChest_Temple_Scarak_Cobalt_Chest_Large"
+      }
+    },
+    "State": {
+      "Definitions": {
+        "CloseWindow": {
+          "InteractionSoundEventId": "SFX_Egg_Hit",
+          "CustomModelAnimation": "Blocks/Decorative_Sets/Scarak_Temple/Chest_Small_Close.blockyanim",
+          "Looping": false
+        },
+        "OpenWindow": {
+          "InteractionSoundEventId": "SFX_Egg_Hit",
+          "CustomModelAnimation": "Blocks/Decorative_Sets/Scarak_Temple/Chest_Small_Open.blockyanim",
+          "Looping": false
+        }
+      }
+    },
+    "BlockEntity": {
+      "Components": {
+        "ItemContainerBlock": {
+          "Capacity": 36
+        }
+      }
+    },
+    "Supporting": {
+      "Up": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "VariantRotation": "NESW",
+    "InteractionHint": "server.interactionHints.openDoor",
+    "Interactions": {
+      "Use": "Open_Container"
+    },
+    "CustomModelAnimation": "Blocks/Decorative_Sets/Scarak_Temple/Chest_Small_Idle.blockyanim",
+    "Looping": true,
+    "TextureComputedColor": "#2c61a8"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "UpgradableChest",
+      "Temple_Scarak",
+      "Cobalt"
+    ]
+  },
+  "$Comment": " ",
+  "Icon": "Icons/ItemsGenerated/UpgradableChest_Temple_Scarak_Cobalt_Chest_Small.png",
+  "ItemSoundSetId": "ISS_Blocks_Stone",
+  "ItemLevel": 20,
+  "MaxStack": 25
+}

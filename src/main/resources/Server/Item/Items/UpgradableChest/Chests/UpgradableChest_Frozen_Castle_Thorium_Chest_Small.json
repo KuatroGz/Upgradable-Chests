@@ -1,0 +1,124 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.UpgradableChest_Frozen_Castle_Thorium_Chest_Small.name"
+  },
+  "PlayerAnimationsId": "Block",
+  "Categories": [
+    "Furniture.Containers"
+  ],
+  "Set": "UpgradableChest_Frozen_Castle_Thorium",
+  "BlockType": {
+    "BlockParticleSetId": "Ice",
+    "BlockSoundSetId": "Ice",
+    "PhysicalMaterialId": "Ice",
+    "CustomModel": "Blocks/Decorative_Sets/Frozen_Castle/Chest.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/UpgradableChest/Frozen_Castle/Small_Thorium.png",
+        "Weight": 1
+      }
+    ],
+    "DrawType": "Model",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "DropList": {
+          "Container": {
+            "Type": "Single",
+            "Item": {
+              "ItemId": "UpgradableChest_Frozen_Castle_Thorium_Chest_Small",
+              "QuantityMin": 1,
+              "QuantityMax": 1
+            }
+          }
+        }
+      }
+    },
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "ConnectedBlockRuleSet": {
+      "Type": "CustomTemplate",
+      "TemplateShapeAssetId": "ChestConnectedBlockTemplate",
+      "TemplateShapeBlockPatterns": {
+        "Default": "UpgradableChest_Frozen_Castle_Thorium_Chest_Small",
+        "Double": "UpgradableChest_Frozen_Castle_Thorium_Chest_Large"
+      }
+    },
+    "State": {
+      "Definitions": {
+        "CloseWindow": {
+          "InteractionSoundEventId": "SFX_Chest_Wooden_Close",
+          "CustomModelAnimation": "Blocks/Animations/Chest/Chest_Close.blockyanim"
+        },
+        "OpenWindow": {
+          "InteractionSoundEventId": "SFX_Chest_Wooden_Open",
+          "CustomModelAnimation": "Blocks/Animations/Chest/Chest_Open.blockyanim"
+        }
+      }
+    },
+    "BlockEntity": {
+      "Components": {
+        "ItemContainerBlock": {
+          "Capacity": 36
+        }
+      }
+    },
+    "Supporting": {
+      "Up": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "VariantRotation": "NESW",
+    "InteractionHint": "server.interactionHints.openDoor",
+    "Interactions": {
+      "Use": "Open_Container"
+    },
+    "HitboxType": "Chest_Small",
+    "ParticleColor": "#3cc478",
+    "TextureComputedColor": "#2a8c55"
+  },
+  "ResourceTypes": [
+    {
+      "Id": "Fuel"
+    },
+    {
+      "Id": "Charcoal"
+    }
+  ],
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "UpgradableChest",
+      "Frozen_Castle",
+      "Thorium"
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/UpgradableChest_Frozen_Castle_Thorium_Chest_Small.png",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Translation": [
+      0,
+      -13
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "ItemLevel": 22,
+  "MaxStack": 25
+}

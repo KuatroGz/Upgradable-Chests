@@ -1,0 +1,114 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.UpgradableChest_Temple_Scarak_Iron_Chest_Large.name"
+  },
+  "PlayerAnimationsId": "Block",
+  "Categories": [
+    "Furniture.Containers"
+  ],
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.5,
+    "Translation": [
+      12,
+      -9
+    ]
+  },
+  "BlockType": {
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Bone",
+    "PhysicalMaterialId": "Wood",
+    "CustomModel": "Blocks/Decorative_Sets/Scarak_Temple/Chest_Large.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/UpgradableChest/Temple_Scarak/Large_Iron.png",
+        "Weight": 1
+      }
+    ],
+    "DrawType": "Model",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "DropList": {
+          "Container": {
+            "Type": "Single",
+            "Item": {
+              "ItemId": "UpgradableChest_Temple_Scarak_Iron_Chest_Small",
+              "QuantityMin": 2,
+              "QuantityMax": 2
+            }
+          }
+        }
+      }
+    },
+    "HitboxType": "Chest_Large",
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "ParticleColor": "#a8b5c2",
+    "State": {
+      "Definitions": {
+        "CloseWindow": {
+          "InteractionSoundEventId": "SFX_Chest_Wooden_Close",
+          "CustomModelAnimation": "Blocks/Decorative_Sets/Scarak_Temple/Chest_Large_Close.blockyanim",
+          "Looping": false
+        },
+        "OpenWindow": {
+          "InteractionSoundEventId": "SFX_Chest_Wooden_Open",
+          "CustomModelAnimation": "Blocks/Decorative_Sets/Scarak_Temple/Chest_Large_Open.blockyanim",
+          "Looping": false
+        }
+      }
+    },
+    "BlockEntity": {
+      "Components": {
+        "ItemContainerBlock": {
+          "Capacity": 72
+        }
+      }
+    },
+    "Supporting": {
+      "Up": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "VariantRotation": "NESW",
+    "InteractionHint": "server.interactionHints.openDoor",
+    "Interactions": {
+      "Use": "Open_Container"
+    },
+    "CustomModelAnimation": "Blocks/Decorative_Sets/Scarak_Temple/Chest_Large_Idle.blockyanim",
+    "Looping": true,
+    "TextureComputedColor": "#7a8794"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "UpgradableChest",
+      "Temple_Scarak",
+      "Iron"
+    ]
+  },
+  "$Comment": " ",
+  "Set": "UpgradableChest_Temple_Scarak_Iron",
+  "Icon": "Icons/ItemsGenerated/UpgradableChest_Temple_Scarak_Iron_Chest_Large.png",
+  "Scale": 0.6,
+  "Variant": true,
+  "ItemSoundSetId": "ISS_Blocks_Stone",
+  "MaxStack": 25
+}

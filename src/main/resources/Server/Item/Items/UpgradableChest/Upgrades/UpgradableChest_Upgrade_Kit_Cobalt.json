@@ -1,0 +1,62 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.UpgradableChest_Upgrade_Kit_Cobalt.name",
+    "Description": "server.items.UpgradableChest_Upgrade_Kit_Cobalt.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Icon": "Icons/ItemsGenerated/UpgradableChest_Upgrade_Kit_Cobalt.png",
+  "Model": "Items/UpgradableChest/Chest_Upgrade_Kit.blockymodel",
+  "Texture": "Items/UpgradableChest/Chest_Upgrade_Kit_Cobalt_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "Quality": "Epic",
+  "MaxStack": 25,
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      341,
+      141,
+      8
+    ],
+    "Translation": [
+      1,
+      -13.5
+    ]
+  },
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Cobalt",
+        "Quantity": 20
+      },
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 10
+      }
+    ],
+    "OutputQuantity": 1,
+    "BenchRequirement": [
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "UpgradeKit"
+    ],
+    "Family": [
+      "UpgradableChest",
+      "Cobalt"
+    ]
+  },
+  "Interactions": {
+    "Secondary": "UpgradableChest_ApplyUpgrade"
+  }
+}

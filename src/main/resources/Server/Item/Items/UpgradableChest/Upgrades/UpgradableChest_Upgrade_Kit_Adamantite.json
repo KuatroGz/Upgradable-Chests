@@ -1,0 +1,62 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.UpgradableChest_Upgrade_Kit_Adamantite.name",
+    "Description": "server.items.UpgradableChest_Upgrade_Kit_Adamantite.description"
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "Icon": "Icons/ItemsGenerated/UpgradableChest_Upgrade_Kit_Adamantite.png",
+  "Model": "Items/UpgradableChest/Chest_Upgrade_Kit.blockymodel",
+  "Texture": "Items/UpgradableChest/Chest_Upgrade_Kit_Adamantite_Texture.png",
+  "PlayerAnimationsId": "Item",
+  "Quality": "Legendary",
+  "MaxStack": 25,
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      341,
+      141,
+      8
+    ],
+    "Translation": [
+      1,
+      -13.5
+    ]
+  },
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Adamantite",
+        "Quantity": 20
+      },
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 10
+      }
+    ],
+    "OutputQuantity": 1,
+    "BenchRequirement": [
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Survival"
+        ]
+      }
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "UpgradeKit"
+    ],
+    "Family": [
+      "UpgradableChest",
+      "Adamantite"
+    ]
+  },
+  "Interactions": {
+    "Secondary": "UpgradableChest_ApplyUpgrade"
+  }
+}
