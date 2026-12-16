@@ -3,9 +3,20 @@
 All notable changes to **Upgradable Chest** will be documented in this file.
 
 ## [1.0.1] - 2026-12-16
+### Added
+- Full localization support for **all 8 official Hytale 0.8 languages** in a single unified JAR:
+  - English (`en-US`, primary default)
+  - Spanish (`es-ES`)
+  - Portuguese — Brazil (`pt-BR`)
+  - French (`fr-FR`)
+  - Russian (`ru-RU`)
+  - Turkish (`tr-TR`)
+  - Ukrainian (`uk-UA`)
+  - Simplified Chinese (`zh-CN`)
+- Every upgraded chest (200 blocks), Upgrade Kit (5 items), tier name, and in-game chat message now translates automatically to match the player's Hytale language setting.
+
 ### Changed
-- Switched all in-game chat notifications, server logs, and `/upgradablechest` command output to **English (`en-US`)** as the primary default language.
-- Added full native **Spanish (`es-ES`)** localization via Hytale's `Message.translation` system (automatically displayed for Spanish-language clients in a single unified JAR).
+- Switched `/upgradablechest` command output and server logs to English as the primary default language.
 
 ## [1.0.0] - 2026-12-16
 ### Added

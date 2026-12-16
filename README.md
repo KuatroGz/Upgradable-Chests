@@ -75,6 +75,7 @@ You can upgrade any unifiable chest in **two ways**:
   - Breaking a Large upgraded chest drops **2× upgraded Small chests**.
   - Breaking a `1/2` partially upgraded double chest drops **1× upgraded Small chest + 1× base-tier Small chest** along with all stored items.
 - **Safe Persistence & Stack Splitting:** All capacities and extra rows persist cleanly across world reloads, and breaking x2/x3/x4 chests safely splits oversized stacks into vanilla-safe drops so no items are ever lost.
+- **Full Official Hytale Localization (8 Languages):** Automatically displays in **English (`en-US`, default)**, **Spanish (`es-ES`)**, **Portuguese (`pt-BR`)**, **French (`fr-FR`)**, **Russian (`ru-RU`)**, **Turkish (`tr-TR`)**, **Ukrainian (`uk-UA`)**, and **Simplified Chinese (`zh-CN`)**.
 
 ---
 
