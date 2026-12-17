@@ -2,6 +2,15 @@
 
 All notable changes to **Upgradable Chest** will be documented in this file.
 
+## [1.0.2] - 2026-12-16
+### Added
+- Persistent configuration option `EnableCrouchUpgradeMenu` in `config.json` (enabled by default) so players/servers can disable the `Crouch + Interact` upgrade menu and upgrade exclusively via **Upgrade Kits (Right-Click)** for full compatibility with mods that use `Crouch + Interact` (such as *Pick Up Chests & Stuff*).
+- In-game toggle command `/upgradablechest crouchmenu` to enable or disable the `Crouch + Interact` menu immediately without restarting.
+
+### Fixed
+- Full compatibility with *Pick Up Chests & Stuff* and protection/claim plugins: picking up an upgraded Thorium, Cobalt, or Adamantite chest no longer splits oversized x2/x3/x4 stacks or pushes excess items into the player's inventory.
+- When an upgraded chest with oversized x2/x3/x4 stacks is genuinely broken, excess split stacks now drop cleanly on the ground alongside the rest of the chest's contents instead of going into the player's inventory.
+
 ## [1.0.1] - 2026-12-16
 ### Added
 - Full localization support for **all 8 official Hytale 0.8 languages** in a single unified JAR:

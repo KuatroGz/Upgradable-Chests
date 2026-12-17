@@ -4,7 +4,6 @@ import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Holder;
-import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.EntityEventSystem;
@@ -14,7 +13,6 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.event.events.ecs.BreakBlockEvent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
-import com.hypixel.hytale.server.core.inventory.container.SimpleItemContainer;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.universe.world.SetBlockSettings;
 import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
@@ -28,13 +26,14 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Handles breaking upgraded Better Chests safely:
- * <ol>
- *   <li>Fully upgraded chests (Small or Large): split any oversized x2/x3/x4 stacks to vanilla-safe
- *       sizes, while letting the block's own DropList drop 1 or 2 individual upgraded Small chests.</li>
- *   <li>Double chests with a partial (1/2) upgrade: cancel the vanilla 2x drop and cleanly drop
- *       all stored items + 1 upgraded Small chest (next tier) + 1 current-tier Small chest.</li>
- * </ol>
+ * Handles breaking double chests with a partial (1/2) upgrade safely:
+ * cancels the vanilla 2x drop and cleanly drops all stored items + 1 upgraded Small chest
+ * (next tier) + 1 current-tier Small chest.
+ *
+ * <p>Oversized x2/x3/x4 stack splitting on real chest removal is handled in
+ * {@link ChestCapacityPersistenceSystems.PreLoadSystem#onEntityRemove} so that
+ * synthetic {@link BreakBlockEvent} checks (e.g. protection plugins or carry/pickup mods)
+ * never mutate chest contents or push items into the player's inventory.
  */
 public final class ChestBreakSafetySystem extends EntityEventSystem<EntityStore, BreakBlockEvent> {
 
@@ -76,7 +75,6 @@ public final class ChestBreakSafetySystem extends EntityEventSystem<EntityStore,
             return;
         }
 
-        Ref<EntityStore> playerRef = archetypeChunk.getReferenceTo(index);
         Player player = archetypeChunk.getComponent(index, Player.getComponentType());
         if (player == null || player.getInventory() == null) {
             return;
@@ -146,39 +144,6 @@ public final class ChestBreakSafetySystem extends EntityEventSystem<EntityStore,
             );
             if (drops != null && drops.length > 0) {
                 commandBuffer.addEntities(drops, AddReason.SPAWN);
-            }
-            return;
-        }
-
-        // Standard upgraded chest (Small or fully-upgraded Large):
-        // DropList already drops 1x or 2x upgraded Small chests; only split oversized x2/x3/x4 stacks.
-        if (effectiveTier.getStackMultiplier() > 1 && container != null) {
-            List<ItemStack> overflowStacks = new ArrayList<>();
-            short cap = container.getCapacity();
-            for (short s = 0; s < cap; s++) {
-                ItemStack stack = container.getItemStack(s);
-                if (ItemStack.isEmpty(stack)) {
-                    continue;
-                }
-                int baseMax = HytaleContainerAdapter.resolveBaseMaxStack(stack);
-                if (stack.getQuantity() > baseMax) {
-                    int excess = stack.getQuantity() - baseMax;
-                    container.setItemStackForSlot(s, stack.withQuantity(baseMax), false);
-                    while (excess > 0) {
-                        int chunk = Math.min(baseMax, excess);
-                        overflowStacks.add(stack.withQuantity(chunk));
-                        excess -= chunk;
-                    }
-                }
-            }
-
-            if (!overflowStacks.isEmpty()) {
-                SimpleItemContainer.addOrDropItemStacks(
-                        commandBuffer,
-                        playerRef,
-                        player.getInventory().getCombinedStorageFirst(),
-                        overflowStacks
-                );
             }
         }
     }

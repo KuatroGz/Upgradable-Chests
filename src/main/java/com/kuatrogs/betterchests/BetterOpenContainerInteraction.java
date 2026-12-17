@@ -107,7 +107,7 @@ public final class BetterOpenContainerInteraction extends OpenContainerInteracti
                         && movement.getMovementStates() != null
                         && movement.getMovementStates().crouching;
 
-                if (isCrouching) {
+                if (isCrouching && UpgradableChestConfig.isCrouchUpgradeMenuEnabled()) {
                     Player player = commandBuffer.getComponent(entityRef, Player.getComponentType());
                     PlayerRef playerRef = commandBuffer.getComponent(entityRef, PlayerRef.getComponentType());
                     if (player != null && playerRef != null) {

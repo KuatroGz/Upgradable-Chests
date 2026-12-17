@@ -5,7 +5,7 @@
 **Progressive mineral chest upgrades for Hytale 0.8 — 20 vanilla chest families, 200 custom upgraded chests, 5 custom 3D Upgrade Kits, and up to x4 stack storage.**
 
 ![Hytale](https://img.shields.io/badge/Hytale-0.8.x-2b6cb0?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.1-4be38a?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.2-4be38a?style=for-the-badge)
 ![Chests](https://img.shields.io/badge/Upgraded%20Chests-200-e59866?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT%20%2F%20ARR-805ad5?style=for-the-badge)
 
@@ -106,7 +106,7 @@ Every unifiable vanilla chest family has its own custom Small & Large textures a
 ## Installation & Building
 
 ### Players
-1. Download `UpgradableChest-1.0.1.jar`.
+1. Download `UpgradableChest-1.0.2.jar`.
 2. Place it into your Hytale `UserData/Mods/` directory.
 3. Launch Hytale and enjoy!
 
@@ -114,7 +114,7 @@ Every unifiable vanilla chest family has its own custom Small & Large textures a
 ```bash
 ./gradlew clean test deployMod
 ```
-Builds `build/libs/UpgradableChest-1.0.0.jar`, runs the JUnit test suite, and deploys directly to `UserData/Mods/`.
+Builds `build/libs/UpgradableChest-1.0.2.jar`, runs the JUnit test suite, and deploys directly to `UserData/Mods/`.
 
 #### Optional 6-Row Native Scroll Patch *(1080p)*
 Hytale 0.8's default client `ContainerPanel.ui` does not include a scrollbar for 7–8 row chests. You can apply or revert the native 6-row scrollbar patch locally with:
@@ -122,6 +122,13 @@ Hytale 0.8's default client `ContainerPanel.ui` does not include a scrollbar for
 ./gradlew patchClientScroll
 ./gradlew restoreClientScroll
 ```
+
+---
+
+## Commands & Config
+
+- `/upgradablechest` — Shows tier progression and current settings.
+- `/upgradablechest crouchmenu` — Toggles the `Crouch + Interact` upgrade menu on or off (`EnableCrouchUpgradeMenu` in `config.json`), letting you upgrade exclusively via **Upgrade Kits (Right-Click)** for seamless compatibility with mods like *Pick Up Chests & Stuff*.
 
 ---
 
