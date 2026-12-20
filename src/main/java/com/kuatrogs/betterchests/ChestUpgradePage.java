@@ -180,8 +180,13 @@ public final class ChestUpgradePage extends InteractiveCustomUIPage<ChestUpgrade
             cmd.set("#ChestIconPreview.Slots", new ItemGridSlot[]{new ItemGridSlot(new ItemStack(chestBlockItemId, 1))});
         }
 
-        String stats = tierComp.getRows() + " ROWS"
-                + (activeTier.getStackMultiplier() > 1 ? "  •  STACK x" + activeTier.getStackMultiplier() : "");
+        int cap = tierComp.getCapacity();
+        int halfSteps = tierComp.getStackMultiplierHalfSteps();
+        String sizeText = (cap % ChestTier.COLUMNS == 0)
+                ? (tierComp.getRows() + " ROWS (" + cap + " SLOTS)")
+                : (cap + " SLOTS");
+        String stats = sizeText
+                + (halfSteps > 2 ? "  •  STACK x" + ChestTier.formatStackMultiplier(halfSteps) : "");
         cmd.set("#TierStats.Text", stats);
 
         Player player = store.getComponent(ref, Player.getComponentType());

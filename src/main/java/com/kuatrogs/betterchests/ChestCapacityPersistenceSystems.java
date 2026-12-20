@@ -119,7 +119,7 @@ public final class ChestCapacityPersistenceSystems {
             // If another mod (like Pick Up Chests & Stuff) already emptied the container before removal,
             // nothing is touched or dropped.
             BetterChestTierComponent tierComp = commandBuffer.getComponent(ref, BetterChestTierComponent.getComponentType());
-            if (tierComp == null || tierComp.getEffectiveTier().getStackMultiplier() <= 1) {
+            if (tierComp == null || tierComp.getStackMultiplierHalfSteps() <= 2) {
                 return;
             }
             ItemContainerBlock containerBlock = commandBuffer.getComponent(ref, ItemContainerBlock.getComponentType());
@@ -253,7 +253,7 @@ public final class ChestCapacityPersistenceSystems {
             // If another mod (like Pick Up Chests & Stuff) already emptied the container before removal,
             // nothing is touched or dropped.
             BetterChestTierComponent tierComp = commandBuffer.getComponent(ref, BetterChestTierComponent.getComponentType());
-            if (tierComp == null || tierComp.getEffectiveTier().getStackMultiplier() <= 1) {
+            if (tierComp == null || tierComp.getStackMultiplierHalfSteps() <= 2) {
                 return;
             }
             ItemContainerBlock containerBlock = commandBuffer.getComponent(ref, ItemContainerBlock.getComponentType());

@@ -5,7 +5,7 @@
 **Progressive mineral chest upgrades for Hytale 0.8 — 20 vanilla chest families, 200 custom upgraded chests, 5 custom 3D Upgrade Kits, and up to x4 stack storage.**
 
 ![Hytale](https://img.shields.io/badge/Hytale-0.8.x-2b6cb0?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.2-4be38a?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.3-4be38a?style=for-the-badge)
 ![Chests](https://img.shields.io/badge/Upgraded%20Chests-200-e59866?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT%20%2F%20ARR-805ad5?style=for-the-badge)
 
@@ -21,7 +21,7 @@
 
 **Upgradable Chest** lets you upgrade **every unifiable chest in Hytale** through 5 mineral tiers — **Copper, Iron, Thorium, Cobalt, and Adamantite** — while keeping each chest's original architectural style (Feran, Bamboo, Ancient, Goblin, Temple, Royal Magic, Village, and more).
 
-Every chest continues to use **Hytale's 100% native container HUD** (free cursor drag-and-drop, split stacks, Shift+Click transfers, quick-action header buttons, and 3D chest preview) while expanding storage up to **8 rows (72 slots)** and multiplying stack sizes up to **x4 (400 blocks / 100 ingots per slot)**.
+Every chest continues to use **Hytale's 100% native container HUD** (free cursor drag-and-drop, split stacks, Shift+Click transfers, quick-action header buttons, and 3D chest preview) while expanding storage up to **6 rows (54 slots — fits 1080p cleanly with zero UI patches)** and multiplying stack sizes up to **x4 (400 blocks / 100 ingots per slot)**.
 
 ---
 
@@ -29,14 +29,14 @@ Every chest continues to use **Hytale's 100% native container HUD** (free cursor
 
 Upgrades follow a **strict sequential progression** (`Wood → Copper → Iron → Thorium → Cobalt → Adamantite`) — tiers cannot be skipped.
 
-| Tier | Small Chest | Double Chest | Stack Multiplier | Cost per Step |
+| Tier | Small Chest | Double Chest | Stack Multiplier *(Small / Double)* | Cost per Step |
 | :--- | :---: | :---: | :---: | :--- |
-| **Wood** *(Base)* | 2 rows *(18 slots)* | 4 rows *(36 slots)* | `x1` | — |
-| **Copper** | 3 rows *(27 slots)* | 6 rows *(54 slots)* | `x1` | 20 Copper Ingots + 10 Any Tree Log |
-| **Iron** | 4 rows *(36 slots)* | 8 rows *(72 slots)* | `x1` | 20 Iron Ingots + 10 Any Tree Log |
-| **Thorium** | 4 rows *(36 slots)* | 8 rows *(72 slots)* | **`x2`** | 20 Thorium Ingots + 10 Any Tree Log |
-| **Cobalt** | 4 rows *(36 slots)* | 8 rows *(72 slots)* | **`x3`** | 20 Cobalt Ingots + 10 Any Tree Log |
-| **Adamantite** | 4 rows *(36 slots)* | 8 rows *(72 slots)* | **`x4`** | 20 Adamantite Ingots + 10 Any Tree Log |
+| **Wood** *(Base)* | 2 rows *(18 slots)* | 4 rows *(36 slots)* | `x1` / `x1` | — |
+| **Copper** | 22 slots *(+4)* | 5 rows *(45 slots)* | `x1` / `x1` | 20 Copper Ingots + 10 Any Tree Log |
+| **Iron** | 3 rows *(27 slots)* | 6 rows *(54 slots)* | `x1` / `x1` | 20 Iron Ingots + 10 Any Tree Log |
+| **Thorium** | 3 rows *(27 slots)* | 6 rows *(54 slots)* | **`x1.5`** / **`x2`** | 20 Thorium Ingots + 10 Any Tree Log |
+| **Cobalt** | 3 rows *(27 slots)* | 6 rows *(54 slots)* | **`x2`** / **`x3`** | 20 Cobalt Ingots + 10 Any Tree Log |
+| **Adamantite** | 3 rows *(27 slots)* | 6 rows *(54 slots)* | **`x3`** / **`x4`** | 20 Adamantite Ingots + 10 Any Tree Log |
 
 ---
 
@@ -106,7 +106,7 @@ Every unifiable vanilla chest family has its own custom Small & Large textures a
 ## Installation & Building
 
 ### Players
-1. Download `UpgradableChest-1.0.2.jar`.
+1. Download `UpgradableChest-1.0.3.jar`.
 2. Place it into your Hytale `UserData/Mods/` directory.
 3. Launch Hytale and enjoy!
 
@@ -114,7 +114,7 @@ Every unifiable vanilla chest family has its own custom Small & Large textures a
 ```bash
 ./gradlew clean test deployMod
 ```
-Builds `build/libs/UpgradableChest-1.0.2.jar`, runs the JUnit test suite, and deploys directly to `UserData/Mods/`.
+Builds `build/libs/UpgradableChest-1.0.3.jar`, runs the JUnit test suite, and deploys directly to `UserData/Mods/`.
 
 #### Optional 6-Row Native Scroll Patch *(1080p)*
 Hytale 0.8's default client `ContainerPanel.ui` does not include a scrollbar for 7–8 row chests. You can apply or revert the native 6-row scrollbar patch locally with:

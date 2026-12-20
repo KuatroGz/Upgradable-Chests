@@ -123,23 +123,73 @@ public final class BetterChestTierComponent implements Component<ChunkStore> {
     }
 
     /**
-     * Computes exact slot capacity including partial upgrades on double chests:
-     * each Copper or Iron kit immediately grants +1 row (+9 slots).
+     * Computes exact slot capacity including partial upgrades on double chests,
+     * staying within 6 rows (54 slots) so Hytale's vanilla 1080p UI never clips:
      * <ul>
-     *   <li>Small: Wood 18 (2) -> 1 Copper 27 (3) -> 1 Iron 36 (4)</li>
-     *   <li>Double: Wood 36 (4) -> 1/2 Copper 45 (5) -> 2/2 Copper 54 (6) -> 1/2 Iron 63 (7) -> 2/2 Iron 72 (8)</li>
+     *   <li>Small: Wood 18 (2 rows) -> Copper 22 (+4 slots) -> Iron+ 27 (3 rows, +5 slots)</li>
+     *   <li>Double: Wood 36 (4 rows) -> 1/2 Copper 40 (+4) -> 2/2 Copper 45 (5 rows, +5)
+     *       -> 1/2 Iron 49 (+4) -> 2/2 Iron+ 54 (6 rows, +5)</li>
      * </ul>
      */
     public int getCapacity() {
         ensureMigrated();
-        int baseSlots = isLarge ? ChestTier.WOOD.getLargeCapacity() : ChestTier.WOOD.getSmallCapacity();
-        int maxPerTier = requiredKitsPerTier();
-        int bonusRows = Math.min(copperKits, maxPerTier) + Math.min(ironKits, maxPerTier);
-        return baseSlots + bonusRows * ChestTier.COLUMNS;
+        if (!isLarge) {
+            int slots = ChestTier.WOOD.getSmallCapacity();
+            if (copperKits >= 1) {
+                slots += 4;
+            }
+            if (ironKits >= 1) {
+                slots += 5;
+            }
+            return slots;
+        }
+
+        int slots = ChestTier.WOOD.getLargeCapacity();
+        int c = Math.min(copperKits, 2);
+        if (c == 1) {
+            slots += 4;
+        } else if (c >= 2) {
+            slots += 9;
+        }
+        int i = Math.min(ironKits, 2);
+        if (i == 1) {
+            slots += 4;
+        } else if (i >= 2) {
+            slots += 9;
+        }
+        return slots;
     }
 
     public int getRows() {
         return getCapacity() / ChestTier.COLUMNS;
+    }
+
+    /**
+     * Returns the live stack multiplier in half-steps (2 = x1, 3 = x1.5, ..., 8 = x4),
+     * including partial 1/2 kit bonuses on double chests:
+     * <ul>
+     *   <li>Small: Wood/Copper/Iron x1 (2) -> Thorium x1.5 (3) -> Cobalt x2 (4) -> Adamantite x3 (6)</li>
+     *   <li>Double: Wood/Copper/Iron x1 (2) -> 1/2 Thorium x1.5 (3) -> 2/2 Thorium x2 (4)
+     *       -> 1/2 Cobalt x2.5 (5) -> 2/2 Cobalt x3 (6) -> 1/2 Adamantite x3.5 (7) -> 2/2 Adamantite x4 (8)</li>
+     * </ul>
+     */
+    public int getStackMultiplierHalfSteps() {
+        ensureMigrated();
+        ChestTier active = getEffectiveTier();
+        if (!isLarge) {
+            return active.getStackMultiplierHalfSteps(false);
+        }
+
+        int halfSteps = active.getStackMultiplierHalfSteps(true);
+        Optional<ChestTier> nextOpt = active.nextTier();
+        if (nextOpt.isPresent()) {
+            ChestTier next = nextOpt.get();
+            if ((next == ChestTier.THORIUM || next == ChestTier.COBALT || next == ChestTier.ADAMANTITE)
+                    && getRawKits(next) >= 1) {
+                halfSteps += 1; // +0.5x immediately on 1/2 kit
+            }
+        }
+        return halfSteps;
     }
 
     /**

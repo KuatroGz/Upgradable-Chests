@@ -2,6 +2,19 @@
 
 All notable changes to **Upgradable Chest** will be documented in this file.
 
+## [1.0.3] - 2026-12-19
+### Changed
+- **6-Row Cap for Hytale UI Compatibility:** Due to current Hytale 0.8 UI limitations that cannot be modified by mods (vanilla `ContainerPanel.ui` does not support scrolling yet, causing 7–8 row chests to clip off-screen on 1080p monitors), chest height is now capped at **6 rows (54 slots)** so every player gets a clean, unclipped native HUD out of the box:
+  - **Copper:** Small `22 slots` (+4) | Double `45 slots` (5 full rows — +1 free bonus slot when unified; 1/2 upgrade gives `40 slots`).
+  - **Iron:** Small `27 slots` (3 full rows) | Double `54 slots` (6 full rows; 1/2 upgrade gives `49 slots`).
+  - **Thorium:** Small `x1.5` stack | Double 1/2 `x1.5` | Double full **`x2`** stack (`27` / `54` slots).
+  - **Cobalt:** Small `x2` stack | Double 1/2 `x2.5` | Double full **`x3`** stack (`27` / `54` slots).
+  - **Adamantite:** Small `x3` stack | Double 1/2 `x3.5` | Double full **`x4`** stack (`27` / `54` slots).
+- Updated all 200 chest block definitions and all 8 official Hytale language files with accurate slot/row feedback.
+
+### Fixed
+- **Safe World Migration:** Existing chests from `v1.0.0–1.0.2` with items in rows 7–8 automatically relocate those items into free slots (or safely drop any overflow on the ground) so zero items are lost on update.
+
 ## [1.0.2] - 2026-12-16
 ### Added
 - Persistent configuration option `EnableCrouchUpgradeMenu` in `config.json` (enabled by default) so players/servers can disable the `Crouch + Interact` upgrade menu and upgrade exclusively via **Upgrade Kits (Right-Click)** for full compatibility with mods that use `Crouch + Interact` (such as *Pick Up Chests & Stuff*).

@@ -22,8 +22,8 @@ public enum ChestTier {
     COPPER(
             "Cobre",
             "Copper",
-            27,
-            54,
+            22,
+            45,
             1,
             "UpgradableChest_Copper_Chest_Small",
             "UpgradableChest_Copper_Chest_Large",
@@ -32,8 +32,8 @@ public enum ChestTier {
     IRON(
             "Hierro",
             "Iron",
-            36,
-            72,
+            27,
+            54,
             1,
             "UpgradableChest_Iron_Chest_Small",
             "UpgradableChest_Iron_Chest_Large",
@@ -42,8 +42,8 @@ public enum ChestTier {
     THORIUM(
             "Torio",
             "Thorium",
-            36,
-            72,
+            27,
+            54,
             2,
             "UpgradableChest_Thorium_Chest_Small",
             "UpgradableChest_Thorium_Chest_Large",
@@ -52,8 +52,8 @@ public enum ChestTier {
     COBALT(
             "Cobalto",
             "Cobalt",
-            36,
-            72,
+            27,
+            54,
             3,
             "UpgradableChest_Cobalt_Chest_Small",
             "UpgradableChest_Cobalt_Chest_Large",
@@ -62,8 +62,8 @@ public enum ChestTier {
     ADAMANTITE(
             "Adamantita",
             "Adamantite",
-            36,
-            72,
+            27,
+            54,
             4,
             "UpgradableChest_Adamantite_Chest_Small",
             "UpgradableChest_Adamantite_Chest_Large",
@@ -143,6 +143,37 @@ public enum ChestTier {
 
     public int getStackMultiplier() {
         return stackMultiplier;
+    }
+
+    /**
+     * Returns the stack multiplier in half-steps (2 = x1, 3 = x1.5, 4 = x2, 6 = x3, 8 = x4):
+     * <ul>
+     *   <li>Small: Thorium x1.5 (3), Cobalt x2 (4), Adamantite x3 (6)</li>
+     *   <li>Double: Thorium x2 (4), Cobalt x3 (6), Adamantite x4 (8)</li>
+     * </ul>
+     */
+    public int getStackMultiplierHalfSteps(boolean isLarge) {
+        return switch (this) {
+            case WOOD, COPPER, IRON -> 2;
+            case THORIUM -> isLarge ? 4 : 3;
+            case COBALT -> isLarge ? 6 : 4;
+            case ADAMANTITE -> isLarge ? 8 : 6;
+        };
+    }
+
+    public static int effectiveMaxStackForHalfSteps(int baseMaxStack, int halfSteps) {
+        if (baseMaxStack <= 1 || halfSteps <= 2) {
+            return baseMaxStack;
+        }
+        return (int) Math.min(Integer.MAX_VALUE, ((long) baseMaxStack * halfSteps) / 2L);
+    }
+
+    public static String formatStackMultiplier(int halfSteps) {
+        int clamped = Math.max(2, halfSteps);
+        if (clamped % 2 == 0) {
+            return Integer.toString(clamped / 2);
+        }
+        return (clamped / 2) + ".5";
     }
 
     public String getSmallBlockId() {

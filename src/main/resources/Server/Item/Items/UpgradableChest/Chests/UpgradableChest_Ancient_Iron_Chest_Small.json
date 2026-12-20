@@ -63,7 +63,7 @@
     "BlockEntity": {
       "Components": {
         "ItemContainerBlock": {
-          "Capacity": 36
+          "Capacity": 27
         }
       }
     },

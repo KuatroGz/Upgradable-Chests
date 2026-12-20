@@ -39,8 +39,9 @@ public final class ChestTierHud extends CustomUIHud {
 
         sb.append(active.getTierLabel());
 
-        if (active.getStackMultiplier() > 1) {
-            sb.append("  •  STACK x").append(active.getStackMultiplier());
+        int halfSteps = comp.getStackMultiplierHalfSteps();
+        if (halfSteps > 2) {
+            sb.append("  •  STACK x").append(ChestTier.formatStackMultiplier(halfSteps));
         }
 
         sb.append("  •  ").append(rows).append(" ROWS");

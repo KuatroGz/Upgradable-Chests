@@ -1,30 +1,41 @@
 package com.kuatrogs.betterchests;
 
+import com.hypixel.hytale.component.AddReason;
+import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.event.EventPriority;
+import com.hypixel.hytale.math.util.ChunkUtil;
+import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.inventory.container.SimpleItemContainer;
+import com.hypixel.hytale.server.core.inventory.transaction.ItemStackTransaction;
 import com.hypixel.hytale.server.core.inventory.transaction.ListTransaction;
 import com.hypixel.hytale.server.core.modules.block.BlockModule;
 import com.hypixel.hytale.server.core.modules.block.components.ItemContainerBlock;
+import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.universe.world.SetBlockSettings;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
+import com.hypixel.hytale.server.core.universe.world.chunk.section.ChunkSection;
 import com.hypixel.hytale.server.core.universe.world.connectedblocks.ConnectedBlocksUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.FillerBlockUtil;
+import org.joml.Vector3d;
 import org.joml.Vector3i;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -247,11 +258,11 @@ public final class ChestBlockHelper {
     }
 
     /**
-     * Merges matching stackable items in-place up to {@code baseMaxStack * multiplier} while
+     * Merges matching stackable items in-place up to {@code baseMaxStack * halfSteps / 2} while
      * preserving slot order and strictly conserving total item quantities.
      */
-    public static boolean compactStacksInPlace(ItemContainer container, int multiplier) {
-        if (container == null || multiplier <= 1) {
+    public static boolean compactStacksInPlace(ItemContainer container, int halfSteps) {
+        if (container == null || halfSteps <= 2) {
             return false;
         }
         short cap = container.getCapacity();
@@ -266,7 +277,7 @@ public final class ChestBlockHelper {
             if (baseMax <= 1) {
                 continue;
             }
-            int effectiveMax = baseMax * multiplier;
+            int effectiveMax = ChestTier.effectiveMaxStackForHalfSteps(baseMax, halfSteps);
             int qtyI = stackI.getQuantity();
             if (qtyI >= effectiveMax) {
                 continue;
@@ -329,14 +340,14 @@ public final class ChestBlockHelper {
             return;
         }
 
-        int currentMultiplier = 1;
+        int currentHalfSteps = 2;
         if (BetterChestTierComponent.getComponentType() != null) {
             BetterChestTierComponent tierComp = chunkStore.getComponent(
                     blockEntityRef,
                     BetterChestTierComponent.getComponentType()
             );
             if (tierComp != null) {
-                currentMultiplier = tierComp.getEffectiveTier().getStackMultiplier();
+                currentHalfSteps = tierComp.getStackMultiplierHalfSteps();
             }
         }
 
@@ -351,16 +362,16 @@ public final class ChestBlockHelper {
         }
 
         IdentityContainerKey key = new IdentityContainerKey(container);
-        AtomicInteger existingMultiplier = ATTACHED_MULTIPLIERS.get(key);
-        if (existingMultiplier != null) {
-            existingMultiplier.set(currentMultiplier);
+        AtomicInteger existingHalfSteps = ATTACHED_MULTIPLIERS.get(key);
+        if (existingHalfSteps != null) {
+            existingHalfSteps.set(currentHalfSteps);
             return;
         }
 
-        AtomicInteger multiplierHolder = new AtomicInteger(currentMultiplier);
-        AtomicInteger raced = ATTACHED_MULTIPLIERS.putIfAbsent(key, multiplierHolder);
+        AtomicInteger halfStepsHolder = new AtomicInteger(currentHalfSteps);
+        AtomicInteger raced = ATTACHED_MULTIPLIERS.putIfAbsent(key, halfStepsHolder);
         if (raced != null) {
-            raced.set(currentMultiplier);
+            raced.set(currentHalfSteps);
             return;
         }
 
@@ -375,8 +386,8 @@ public final class ChestBlockHelper {
                 long currentTotal = computeTotalQuantity(container);
                 long prevTotal = lastTotal.getAndSet(currentTotal);
 
-                int multiplier = multiplierHolder.get();
-                if (multiplier <= 1) {
+                int halfSteps = halfStepsHolder.get();
+                if (halfSteps <= 2) {
                     return;
                 }
 
@@ -384,7 +395,7 @@ public final class ChestBlockHelper {
                 boolean isDeposit = currentTotal > prevTotal;
                 boolean isBatchSort = ev.transaction() instanceof ListTransaction<?>;
                 if (isDeposit || isBatchSort) {
-                    if (compactStacksInPlace(container, multiplier)) {
+                    if (compactStacksInPlace(container, halfSteps)) {
                         lastTotal.set(computeTotalQuantity(container));
                     }
                 }
@@ -433,12 +444,18 @@ public final class ChestBlockHelper {
     ) {
         ItemContainer oldContainer = containerBlock.getItemContainer();
         SimpleItemContainer newContainer = new SimpleItemContainer(targetCap);
+        List<ItemStack> overflow = new ArrayList<>();
         if (oldContainer != null) {
             short oldCap = oldContainer.getCapacity();
-            for (short s = 0; s < oldCap && s < targetCap; s++) {
+            for (short s = 0; s < oldCap; s++) {
                 ItemStack stack = oldContainer.getItemStack(s);
-                if (!ItemStack.isEmpty(stack)) {
+                if (ItemStack.isEmpty(stack)) {
+                    continue;
+                }
+                if (s < targetCap) {
                     newContainer.setItemStackForSlot(s, stack, false);
+                } else {
+                    overflow.add(stack);
                 }
             }
         }
@@ -446,8 +463,51 @@ public final class ChestBlockHelper {
             for (Map.Entry<Short, ItemStack> entry : extraRestoredStacks.entrySet()) {
                 short slot = entry.getKey();
                 ItemStack stack = entry.getValue();
-                if (slot >= 0 && slot < targetCap && !ItemStack.isEmpty(stack)) {
+                if (ItemStack.isEmpty(stack)) {
+                    continue;
+                }
+                if (slot >= 0 && slot < targetCap) {
                     newContainer.setItemStackForSlot(slot, stack, false);
+                } else {
+                    overflow.add(stack);
+                }
+            }
+        }
+        // Safely relocate any items from removed slots (e.g. migrating v1.0.2 8-row chests -> v1.0.3 6-row)
+        List<ItemStack> unplacedDrops = new ArrayList<>();
+        for (ItemStack stack : overflow) {
+            ItemStackTransaction tx = newContainer.addItemStack(stack);
+            ItemStack rem = tx != null ? tx.getRemainder() : stack;
+            if (!ItemStack.isEmpty(rem)) {
+                int baseMax = HytaleContainerAdapter.resolveBaseMaxStack(rem);
+                int remaining = rem.getQuantity();
+                while (remaining > 0) {
+                    int chunk = Math.min(baseMax, remaining);
+                    unplacedDrops.add(rem.withQuantity(chunk));
+                    remaining -= chunk;
+                }
+            }
+        }
+        if (!unplacedDrops.isEmpty() && chunkStore != null && blockStateInfo != null) {
+            Ref<ChunkStore> sectionRef = blockStateInfo.getSectionRef();
+            if (sectionRef != null && sectionRef.isValid()) {
+                ChunkSection chunkSection = chunkStore.getComponent(sectionRef, ChunkSection.getComponentType());
+                World world = chunkStore.getExternalData().getWorld();
+                if (chunkSection != null && world != null) {
+                    int idx = blockStateInfo.getIndex();
+                    double worldX = ChunkUtil.worldCoordFromLocalCoord(chunkSection.getX(), ChunkUtil.xFromIndex(idx)) + 0.5;
+                    double worldY = ChunkUtil.worldCoordFromLocalCoord(chunkSection.getY(), ChunkUtil.yFromIndex(idx)) + 0.5;
+                    double worldZ = ChunkUtil.worldCoordFromLocalCoord(chunkSection.getZ(), ChunkUtil.zFromIndex(idx)) + 0.5;
+                    Store<EntityStore> entityStore = world.getEntityStore().getStore();
+                    Holder<EntityStore>[] drops = ItemComponent.generateItemDrops(
+                            entityStore,
+                            unplacedDrops,
+                            new Vector3d(worldX, worldY, worldZ),
+                            Rotation3f.IDENTITY
+                    );
+                    if (drops != null && drops.length > 0) {
+                        world.execute(() -> entityStore.addEntities(drops, AddReason.SPAWN));
+                    }
                 }
             }
         }
@@ -528,32 +588,55 @@ public final class ChestBlockHelper {
                 updatedComp
         );
 
+        int oldHalfSteps = currentComp.getStackMultiplierHalfSteps();
+        int newHalfSteps = updatedComp.getStackMultiplierHalfSteps();
+
         SimpleItemContainer liveContainer = containerBlock.getItemContainer();
         ensureStackMultiplierListener(liveContainer, chunkStore, blockEntityRef);
-        if (tierCompleted && newEffectiveTier.getStackMultiplier() > 1 && liveContainer != null) {
-            compactStacksInPlace(liveContainer, newEffectiveTier.getStackMultiplier());
+        if (newHalfSteps > 2 && newHalfSteps > oldHalfSteps && liveContainer != null) {
+            compactStacksInPlace(liveContainer, newHalfSteps);
         }
 
         Message feedback;
         if (tierCompleted) {
-            if (newEffectiveTier.getStackMultiplier() > 1) {
+            if (newHalfSteps > 2) {
                 feedback = Message.translation("server.upgradablechest.msg.upgradedStack")
                         .param("tier", newEffectiveTier.getTranslatedName())
-                        .param("mult", newEffectiveTier.getStackMultiplier());
-            } else {
+                        .param("mult", ChestTier.formatStackMultiplier(newHalfSteps));
+            } else if (targetCap % ChestTier.COLUMNS == 0) {
                 feedback = Message.translation("server.upgradablechest.msg.upgradedRows")
                         .param("tier", newEffectiveTier.getTranslatedName())
                         .param("rows", updatedComp.getRows());
+            } else {
+                feedback = Message.translation("server.upgradablechest.msg.upgradedSlots")
+                        .param("tier", newEffectiveTier.getTranslatedName())
+                        .param("slots", targetCap);
             }
         } else {
             int missing = required - installed;
-            if (targetCap > oldCap) {
-                feedback = Message.translation("server.upgradablechest.msg.stepInstalledRows")
+            if (newHalfSteps > oldHalfSteps) {
+                feedback = Message.translation("server.upgradablechest.msg.stepInstalledStack")
                         .param("tier", targetTier.getTranslatedName())
                         .param("installed", installed)
                         .param("required", required)
-                        .param("rows", updatedComp.getRows())
+                        .param("mult", ChestTier.formatStackMultiplier(newHalfSteps))
                         .param("missing", missing);
+            } else if (targetCap > oldCap) {
+                if (targetCap % ChestTier.COLUMNS == 0) {
+                    feedback = Message.translation("server.upgradablechest.msg.stepInstalledRows")
+                            .param("tier", targetTier.getTranslatedName())
+                            .param("installed", installed)
+                            .param("required", required)
+                            .param("rows", updatedComp.getRows())
+                            .param("missing", missing);
+                } else {
+                    feedback = Message.translation("server.upgradablechest.msg.stepInstalledSlots")
+                            .param("tier", targetTier.getTranslatedName())
+                            .param("installed", installed)
+                            .param("required", required)
+                            .param("slots", targetCap)
+                            .param("missing", missing);
+                }
             } else {
                 feedback = Message.translation("server.upgradablechest.msg.stepInstalled")
                         .param("tier", targetTier.getTranslatedName())

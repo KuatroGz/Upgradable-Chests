@@ -18,6 +18,12 @@ class BetterChestTierComponentTest {
         BetterChestTierComponent smallCopper = small.withAddedKit(ChestTier.COPPER);
         assertEquals(ChestTier.COPPER, smallCopper.getEffectiveTier());
         assertEquals(1, smallCopper.getInstalledKits(ChestTier.COPPER));
+        assertEquals(22, smallCopper.getCapacity());
+
+        BetterChestTierComponent smallIron = smallCopper.withAddedKit(ChestTier.IRON);
+        assertEquals(ChestTier.IRON, smallIron.getEffectiveTier());
+        assertEquals(27, smallIron.getCapacity());
+        assertEquals(3, smallIron.getRows());
 
         BetterChestTierComponent dbl = new BetterChestTierComponent(ChestTier.WOOD, true);
         assertEquals(2, dbl.requiredKitsPerTier());
@@ -27,26 +33,24 @@ class BetterChestTierComponentTest {
         assertEquals(ChestTier.WOOD, dblHalf.getEffectiveTier());
         assertEquals(1, dblHalf.getInstalledKits(ChestTier.COPPER));
         assertEquals(1, dblHalf.getMissingKits(ChestTier.COPPER));
-        assertEquals(45, dblHalf.getCapacity());
-        assertEquals(5, dblHalf.getRows());
+        assertEquals(40, dblHalf.getCapacity());
         assertEquals(Optional.of(ChestTier.COPPER), dblHalf.getNextTier());
 
         BetterChestTierComponent dblCopper = dblHalf.withAddedKit(ChestTier.COPPER);
         assertEquals(ChestTier.COPPER, dblCopper.getEffectiveTier());
         assertEquals(2, dblCopper.getInstalledKits(ChestTier.COPPER));
         assertEquals(0, dblCopper.getMissingKits(ChestTier.COPPER));
-        assertEquals(54, dblCopper.getCapacity());
-        assertEquals(6, dblCopper.getRows());
+        assertEquals(45, dblCopper.getCapacity());
+        assertEquals(5, dblCopper.getRows());
         assertEquals(Optional.of(ChestTier.IRON), dblCopper.getNextTier());
 
         BetterChestTierComponent dblIronHalf = dblCopper.withAddedKit(ChestTier.IRON);
-        assertEquals(63, dblIronHalf.getCapacity());
-        assertEquals(7, dblIronHalf.getRows());
+        assertEquals(49, dblIronHalf.getCapacity());
 
         BetterChestTierComponent dblIronFull = dblIronHalf.withAddedKit(ChestTier.IRON);
         assertEquals(ChestTier.IRON, dblIronFull.getEffectiveTier());
-        assertEquals(72, dblIronFull.getCapacity());
-        assertEquals(8, dblIronFull.getRows());
+        assertEquals(54, dblIronFull.getCapacity());
+        assertEquals(6, dblIronFull.getRows());
     }
 
     @Test
@@ -58,8 +62,7 @@ class BetterChestTierComponentTest {
         assertEquals(ChestTier.WOOD, merged.getEffectiveTier());
         assertEquals(1, merged.getInstalledKits(ChestTier.COPPER));
         assertEquals(1, merged.getMissingKits(ChestTier.COPPER));
-        assertEquals(45, merged.getCapacity());
-        assertEquals(5, merged.getRows());
+        assertEquals(40, merged.getCapacity());
 
         // Adding 1 more Copper kit completes Copper Large
         BetterChestTierComponent completed = merged.withAddedKit(ChestTier.COPPER);
@@ -109,12 +112,12 @@ class BetterChestTierComponentTest {
     @Test
     void formatsTierHudBadgeTextClearly() {
         BetterChestTierComponent halfCopper = new BetterChestTierComponent(ChestTier.WOOD, true).withAddedKit(ChestTier.COPPER);
-        assertEquals("WOOD TIER  •  5 ROWS  •  COPPER (1/2)  •  SHIFT+CLICK: UPGRADE", ChestTierHud.formatBadgeText(halfCopper));
+        assertEquals("WOOD TIER  •  4 ROWS  •  COPPER (1/2)  •  SHIFT+CLICK: UPGRADE", ChestTierHud.formatBadgeText(halfCopper));
 
         BetterChestTierComponent thorium = new BetterChestTierComponent(ChestTier.THORIUM, true);
-        assertEquals("THORIUM TIER  •  STACK x2  •  8 ROWS  •  SHIFT+CLICK: UPGRADE", ChestTierHud.formatBadgeText(thorium));
+        assertEquals("THORIUM TIER  •  STACK x2  •  6 ROWS  •  SHIFT+CLICK: UPGRADE", ChestTierHud.formatBadgeText(thorium));
 
         BetterChestTierComponent adamantite = new BetterChestTierComponent(ChestTier.ADAMANTITE, true);
-        assertEquals("ADAMANTITE TIER  •  STACK x4  •  8 ROWS", ChestTierHud.formatBadgeText(adamantite));
+        assertEquals("ADAMANTITE TIER  •  STACK x4  •  6 ROWS", ChestTierHud.formatBadgeText(adamantite));
     }
 }

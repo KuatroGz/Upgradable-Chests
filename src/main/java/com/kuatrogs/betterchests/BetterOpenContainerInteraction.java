@@ -94,9 +94,9 @@ public final class BetterOpenContainerInteraction extends OpenContainerInteracti
                             chunkGrid.getStore(),
                             resolved.blockEntityRef()
                     );
-                    int mult = tierComp.getEffectiveTier().getStackMultiplier();
-                    if (mult > 1) {
-                        ChestBlockHelper.compactStacksInPlace(resolved.containerBlock().getItemContainer(), mult);
+                    int halfSteps = tierComp.getStackMultiplierHalfSteps();
+                    if (halfSteps > 2) {
+                        ChestBlockHelper.compactStacksInPlace(resolved.containerBlock().getItemContainer(), halfSteps);
                     }
                 }
 
