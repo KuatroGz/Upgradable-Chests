@@ -3,6 +3,8 @@
 All notable changes to **Upgradable Chest** will be documented in this file.
 
 ## [1.0.3] - 2026-12-19
+> Sorry for the inconvenience to everyone who experienced clipped chest rows on 1080p screens in `v1.0.0–1.0.2`! This update fixes the layout cleanly for all players out of the box.
+
 ### Changed
 - **6-Row Cap for Hytale UI Compatibility:** Due to current Hytale 0.8 UI limitations that cannot be modified by mods (vanilla `ContainerPanel.ui` does not support scrolling yet, causing 7–8 row chests to clip off-screen on 1080p monitors), chest height is now capped at **6 rows (54 slots)** so every player gets a clean, unclipped native HUD out of the box:
   - **Copper:** Small `22 slots` (+4) | Double `45 slots` (5 full rows — +1 free bonus slot when unified; 1/2 upgrade gives `40 slots`).
